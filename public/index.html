@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Raja Mantri Online</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- HEADER -->
+        <header>
+            <div class="crown">👑</div>
+            <h1>RAJA MANTRI</h1>
+            <p>ONLINE</p>
+        </header>
+
+
+        <!-- HOME SCREEN -->
+        <section id="homeScreen" class="screen">
+
+            <div class="card">
+
+                <h2>🎮 Raja Mantri Online</h2>
+
+                <p class="subtitle">
+                    4 players • Secret roles • Mind game
+                </p>
+
+                <input
+                    type="text"
+                    id="playerName"
+                    placeholder="Apna naam likho"
+                    maxlength="15"
+                >
+
+                <button id="createBtn" class="main-btn">
+                    👑 CREATE ROOM
+                </button>
+
+                <div class="or">OR</div>
+
+                <input
+                    type="text"
+                    id="roomCodeInput"
+                    placeholder="ROOM CODE"
+                    maxlength="6"
+                >
+
+                <button id="joinBtn" class="join-btn">
+                    🚪 JOIN ROOM
+                </button>
+
+                <div id="homeMessage" class="message"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOBBY SCREEN -->
+        <section id="lobbyScreen" class="screen hidden">
+
+            <div class="card">
+
+                <h2>🏠 GAME ROOM</h2>
+
+                <div class="room-code-box">
+
+                    <span>ROOM CODE</span>
+
+                    <strong id="roomCode">
+                        ------
+                    </strong>
+
+                    <button id="copyRoomBtn">
+                        📋 COPY
+                    </button>
+
+                </div>
+
+                <h3>
+                    Players
+                    <span id="playerCount">0/4</span>
+                </h3>
+
+                <div id="playersList" class="players-list">
+                </div>
+
+                <p id="lobbyMessage" class="message">
+                    4 players ka wait karo...
+                </p>
+
+                <button
+                    id="startBtn"
+                    class="main-btn hidden"
+                >
+                    ▶️ START GAME
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ROLE SCREEN -->
+        <section id="roleScreen" class="screen hidden">
+
+            <div class="card role-card">
+
+                <p class="round-text">
+                    ROUND <span id="roundNumber">1</span>
+                </p>
+
+                <div id="roleEmoji" class="role-emoji">
+                    ❓
+                </div>
+
+                <h2 id="roleName">
+                    YOUR ROLE
+                </h2>
+
+                <p id="roleDescription">
+                </p>
+
+                <div class="points-box">
+                    <span>Your Points</span>
+                    <strong id="rolePoints">0</strong>
+                </div>
+
+                <div id="rajaInfo" class="raja-info hidden">
+                </div>
+
+                <div id="mantriArea" class="hidden">
+
+                    <h3>🧠 Chor ko pakdo!</h3>
+
+                    <p>
+                        Neeche diye players me se
+                        <b>Chor</b> choose karo.
+                    </p>
+
+                    <div id="guessButtons"></div>
+
+                </div>
+
+                <div id="waitingArea">
+                    <p>⏳ Mantri ke guess ka wait karo...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULT SCREEN -->
+        <section id="resultScreen" class="screen hidden">
+
+            <div class="card">
+
+                <div id="resultEmoji">
+                    🎮
+                </div>
+
+                <h2 id="resultTitle">
+                    ROUND RESULT
+                </h2>
+
+                <p id="resultMessage">
+                </p>
+
+                <div class="final-roles">
+
+                    <h3>🎭 Roles</h3>
+
+                    <div id="finalRolesList">
+                    </div>
+
+                </div>
+
+                <button
+                    id="nextRoundBtn"
+                    class="main-btn"
+                >
+                    🔄 NEXT ROUND
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ERROR -->
+        <div id="errorBox" class="error-box hidden">
+        </div>
+
+    </div>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+
+</body>
+</html>
